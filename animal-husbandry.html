@@ -1,0 +1,165 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Animal Husbandry | Science Exhibition</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #10251b;
+  color: white;
+  line-height: 1.7;
+}
+header {
+  background: linear-gradient(135deg,#15803d,#14532d);
+  padding: 35px 18px;
+  text-align: center;
+}
+header h1 { font-size: 29px; }
+main {
+  max-width: 850px;
+  margin: auto;
+  padding: 18px;
+}
+section {
+  background: #1b3b2b;
+  padding: 20px;
+  margin: 18px 0;
+  border-radius: 14px;
+}
+h2 { color: #86efac; }
+h3 { color: #bbf7d0; }
+button {
+  background: #16a34a;
+  color: white;
+  border: 0;
+  padding: 12px 18px;
+  border-radius: 8px;
+  font-size: 16px;
+  margin: 5px;
+}
+.answer {
+  display: block;
+  width: 100%;
+  text-align: left;
+  background: #285b3b;
+}
+img {
+  width: 100%;
+  border-radius: 12px;
+  margin-top: 10px;
+}
+#result { font-weight: bold; color: #86efac; }
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>🐄 ANIMAL HUSBANDRY</h1>
+<p>Scientific Care and Management of Animals</p>
+<p>Digital Science Exhibition 2026</p>
+</header>
+
+<main>
+
+<section>
+<h2>1. Introduction</h2>
+<p>Animal husbandry is the scientific practice of breeding, feeding, caring for and managing domestic animals. It supports agriculture and provides useful products such as milk, eggs, meat, wool and manure.</p>
+<img src="https://images.unsplash.com/photo-1516467508483-a7212febe31a?w=1000" alt="Farm animals">
+</section>
+
+<section>
+<h2>2. Major Types of Animal Husbandry</h2>
+
+<h3>🐄 Dairy Farming</h3>
+<p>Raising cattle and buffaloes for milk production.</p>
+
+<h3>🐔 Poultry Farming</h3>
+<p>Rearing chickens and other birds for eggs and meat.</p>
+
+<h3>🐑 Sheep and Goat Rearing</h3>
+<p>Raising sheep and goats for wool, milk and other useful products.</p>
+
+<h3>🐟 Fisheries</h3>
+<p>Rearing and managing fish for food and livelihood.</p>
+
+<h3>🐝 Beekeeping</h3>
+<p>Keeping honeybees for honey and other useful products. Bees also help pollinate crops.</p>
+</section>
+
+<section>
+<h2>3. Importance of Animal Husbandry</h2>
+<ul>
+<li>Provides nutritious food such as milk and eggs.</li>
+<li>Creates employment in rural areas.</li>
+<li>Supports farmers' income.</li>
+<li>Provides manure for agriculture.</li>
+<li>Supports the agricultural economy.</li>
+</ul>
+</section>
+
+<section>
+<h2>4. Proper Animal Care</h2>
+<ul>
+<li>Provide clean drinking water.</li>
+<li>Give balanced and nutritious feed.</li>
+<li>Maintain clean shelters.</li>
+<li>Arrange regular veterinary care.</li>
+<li>Protect animals from disease and stress.</li>
+</ul>
+</section>
+
+<section>
+<h2>5. Listen to the Explanation 🎧</h2>
+<button onclick="playAudio()">▶ Play Audio</button>
+<button onclick="stopAudio()">⏹ Stop Audio</button>
+</section>
+
+<section>
+<h2>6. Interactive Quiz 🧠</h2>
+<p><b>Which branch of animal husbandry deals with rearing honeybees?</b></p>
+<button class="answer" onclick="checkAnswer(false)">A. Poultry farming</button>
+<button class="answer" onclick="checkAnswer(true)">B. Beekeeping</button>
+<button class="answer" onclick="checkAnswer(false)">C. Dairy farming</button>
+<p id="result"></p>
+</section>
+
+<button onclick="location.href='exhibition.html'">← Back to Exhibition</button>
+
+</main>
+
+<script>
+function playAudio() {
+  if (!('speechSynthesis' in window)) {
+    alert("Audio is not supported in this browser.");
+    return;
+  }
+
+  window.speechSynthesis.cancel();
+
+  const speech = new SpeechSynthesisUtterance(
+    "Welcome to Animal Husbandry. Animal husbandry is the scientific practice of breeding, feeding and caring for domestic animals. Dairy farming provides milk. Poultry farming provides eggs and meat. Sheep and goat rearing provide useful products. Beekeeping provides honey and supports pollination. Proper animal care is important for healthy animals and sustainable farming. Thank you."
+  );
+
+  speech.lang = "en-IN";
+  speech.rate = 0.9;
+  window.speechSynthesis.speak(speech);
+}
+
+function stopAudio() {
+  window.speechSynthesis.cancel();
+}
+
+function checkAnswer(correct) {
+  document.getElementById("result").textContent =
+    correct ? "Correct! Beekeeping is the rearing of honeybees." : "Try again!";
+}
+</script>
+
+</body>
+</html>
