@@ -1,0 +1,168 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Water Pollution | Science Exhibition</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #071b2e;
+  color: white;
+  line-height: 1.7;
+}
+header {
+  background: linear-gradient(135deg,#0369a1,#164e63);
+  padding: 35px 18px;
+  text-align: center;
+}
+header h1 { font-size: 29px; }
+main {
+  max-width: 850px;
+  margin: auto;
+  padding: 18px;
+}
+section {
+  background: #102c43;
+  padding: 20px;
+  margin: 18px 0;
+  border-radius: 14px;
+}
+h2 { color: #7dd3fc; }
+h3 { color: #bae6fd; }
+button {
+  background: #0284c7;
+  color: white;
+  border: 0;
+  padding: 12px 18px;
+  border-radius: 8px;
+  font-size: 16px;
+  margin: 5px;
+}
+.answer {
+  display: block;
+  width: 100%;
+  text-align: left;
+  background: #164e63;
+}
+img {
+  width: 100%;
+  border-radius: 12px;
+  margin-top: 10px;
+}
+#result { font-weight: bold; color: #7dd3fc; }
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>🌊 WATER POLLUTION</h1>
+<p>Protect Water, Protect Life</p>
+<p>Digital Science Exhibition 2026</p>
+</header>
+
+<main>
+
+<section>
+<h2>1. Introduction</h2>
+<p>Water pollution occurs when harmful substances enter rivers, lakes, oceans and groundwater, making water unsafe for humans, animals and plants.</p>
+<img src="https://images.unsplash.com/photo-1530053969600-caed2596d242?w=1000" alt="Water and environmental pollution">
+</section>
+
+<section>
+<h2>2. Major Causes of Water Pollution</h2>
+
+<h3>🏭 Industrial Waste</h3>
+<p>Untreated industrial wastewater may contain harmful chemicals and pollutants.</p>
+
+<h3>🏠 Domestic Sewage</h3>
+<p>Untreated household wastewater can introduce harmful microorganisms and waste into water bodies.</p>
+
+<h3>🌾 Agricultural Runoff</h3>
+<p>Excess fertilisers and pesticides can wash into nearby rivers and lakes.</p>
+
+<h3>🛍️ Plastic Waste</h3>
+<p>Plastic bags and other waste can pollute water and harm aquatic organisms.</p>
+</section>
+
+<section>
+<h2>3. Effects of Water Pollution</h2>
+<ul>
+<li>Spreads waterborne diseases.</li>
+<li>Harms fish and other aquatic organisms.</li>
+<li>Reduces the availability of safe drinking water.</li>
+<li>Damages aquatic ecosystems.</li>
+<li>Can affect agriculture and livelihoods.</li>
+</ul>
+</section>
+
+<section>
+<h2>4. Prevention and Solutions</h2>
+<ul>
+<li>Treat sewage before releasing it into water bodies.</li>
+<li>Industries should treat wastewater properly.</li>
+<li>Reduce single-use plastic.</li>
+<li>Use fertilisers and pesticides responsibly.</li>
+<li>Keep rivers, lakes and ponds clean.</li>
+<li>Spread awareness about water conservation.</li>
+</ul>
+</section>
+
+<section>
+<h2>5. Our Responsibility</h2>
+<p>Every person can help protect water by avoiding littering, reducing plastic use and keeping nearby water sources clean. Clean water is essential for all living organisms.</p>
+</section>
+
+<section>
+<h2>6. Listen to the Explanation 🎧</h2>
+<button onclick="playAudio()">▶ Play Audio</button>
+<button onclick="stopAudio()">⏹ Stop Audio</button>
+</section>
+
+<section>
+<h2>7. Interactive Quiz 🧠</h2>
+<p><b>Which action helps prevent water pollution?</b></p>
+<button class="answer" onclick="checkAnswer(false)">A. Throwing plastic into rivers</button>
+<button class="answer" onclick="checkAnswer(true)">B. Treating wastewater before discharge</button>
+<button class="answer" onclick="checkAnswer(false)">C. Dumping chemicals into lakes</button>
+<p id="result"></p>
+</section>
+
+<button onclick="location.href='exhibition.html'">← Back to Exhibition</button>
+
+</main>
+
+<script>
+function playAudio() {
+  if (!('speechSynthesis' in window)) {
+    alert("Audio is not supported in this browser.");
+    return;
+  }
+
+  window.speechSynthesis.cancel();
+
+  const speech = new SpeechSynthesisUtterance(
+    "Welcome to Water Pollution. Water pollution happens when harmful substances enter rivers, lakes, oceans and groundwater. Major causes include industrial waste, domestic sewage, agricultural runoff and plastic waste. It harms aquatic life and makes water unsafe. We can prevent water pollution by treating wastewater, reducing plastic and keeping water bodies clean. Protect water, protect life. Thank you."
+  );
+
+  speech.lang = "en-IN";
+  speech.rate = 0.9;
+  window.speechSynthesis.speak(speech);
+}
+
+function stopAudio() {
+  window.speechSynthesis.cancel();
+}
+
+function checkAnswer(correct) {
+  document.getElementById("result").textContent =
+    correct ? "Correct! Treating wastewater helps protect water bodies." : "Try again!";
+}
+</script>
+
+</body>
+</html>
