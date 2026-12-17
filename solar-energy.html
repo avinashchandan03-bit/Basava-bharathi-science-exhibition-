@@ -1,0 +1,160 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Solar Energy | Science Exhibition</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #071b2e;
+  color: white;
+  line-height: 1.7;
+}
+header {
+  background: linear-gradient(135deg,#f59e0b,#92400e);
+  padding: 35px 18px;
+  text-align: center;
+}
+header h1 { font-size: 30px; }
+main {
+  max-width: 850px;
+  margin: auto;
+  padding: 18px;
+}
+section {
+  background: #102c43;
+  padding: 20px;
+  margin: 18px 0;
+  border-radius: 14px;
+}
+h2 { color: #fcd34d; }
+button {
+  background: #d97706;
+  color: white;
+  border: 0;
+  padding: 12px 18px;
+  border-radius: 8px;
+  font-size: 16px;
+  margin: 5px;
+}
+.answer {
+  display: block;
+  width: 100%;
+  text-align: left;
+  background: #704214;
+}
+img {
+  width: 100%;
+  border-radius: 12px;
+  margin-top: 10px;
+}
+#result { font-weight: bold; color: #fcd34d; }
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>☀️ SOLAR ENERGY</h1>
+<p>Powering Our Future with Sunlight</p>
+<p>Digital Science Exhibition 2026</p>
+</header>
+
+<main>
+
+<section>
+<h2>1. Introduction</h2>
+<p>Solar energy is the energy we receive from the Sun. It is a renewable source of energy that can be converted into electricity using solar panels.</p>
+<img src="https://images.unsplash.com/photo-1509391366360-2e959784a276?w=1000" alt="Solar panels under sunlight">
+</section>
+
+<section>
+<h2>2. How Solar Panels Work</h2>
+<ol>
+<li>Sunlight falls on solar panels.</li>
+<li>Solar cells convert sunlight into direct current (DC) electricity.</li>
+<li>An inverter converts DC electricity into alternating current (AC).</li>
+<li>The electricity can be used in homes, schools and industries.</li>
+</ol>
+</section>
+
+<section>
+<h2>3. Uses of Solar Energy</h2>
+<ul>
+<li>Generating electricity for homes.</li>
+<li>Operating solar streetlights.</li>
+<li>Heating water using solar heaters.</li>
+<li>Cooking with solar cookers.</li>
+<li>Pumping water for agriculture.</li>
+</ul>
+</section>
+
+<section>
+<h2>4. Advantages and Challenges</h2>
+<h3>Advantages</h3>
+<ul>
+<li>Renewable and widely available.</li>
+<li>Produces electricity without direct air pollution during operation.</li>
+<li>Can reduce dependence on fossil fuels.</li>
+</ul>
+<h3>Challenges</h3>
+<ul>
+<li>Electricity generation depends on sunlight.</li>
+<li>Installation can have a high initial cost.</li>
+<li>Energy storage may require batteries.</li>
+</ul>
+</section>
+
+<section>
+<h2>5. Listen to the Explanation 🎧</h2>
+<button onclick="playAudio()">▶ Play Audio</button>
+<button onclick="stopAudio()">⏹ Stop Audio</button>
+</section>
+
+<section>
+<h2>6. Interactive Quiz 🧠</h2>
+<p><b>Which device converts sunlight directly into electricity?</b></p>
+<button class="answer" onclick="checkAnswer(false)">A. Electric motor</button>
+<button class="answer" onclick="checkAnswer(true)">B. Solar cell</button>
+<button class="answer" onclick="checkAnswer(false)">C. Generator</button>
+<p id="result"></p>
+</section>
+
+<button onclick="location.href='exhibition.html'">← Back to Exhibition</button>
+
+</main>
+
+<script>
+function playAudio() {
+  if (!('speechSynthesis' in window)) {
+    alert("Audio is not supported in this browser.");
+    return;
+  }
+
+  window.speechSynthesis.cancel();
+
+  const speech = new SpeechSynthesisUtterance(
+    "Welcome to Solar Energy. Solar energy is the energy we receive from the Sun. Solar panels use solar cells to convert sunlight into electricity. Solar energy is used in homes, schools, agriculture and industries. It is renewable and helps reduce our dependence on fossil fuels. Thank you."
+  );
+
+  speech.lang = "en-IN";
+  speech.rate = 0.9;
+  window.speechSynthesis.speak(speech);
+}
+
+function stopAudio() {
+  window.speechSynthesis.cancel();
+}
+
+function checkAnswer(correct) {
+  document.getElementById("result").textContent =
+    correct ? "Correct! Solar cells convert sunlight into electricity." : "Try again!";
+}
+</script>
+
+</body>
+</html>
