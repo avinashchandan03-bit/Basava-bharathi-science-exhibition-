@@ -1,0 +1,167 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chandrayaan-3 | Science Exhibition</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #080d25;
+  color: white;
+  line-height: 1.7;
+}
+header {
+  background: linear-gradient(135deg,#1e3a8a,#312e81);
+  padding: 35px 18px;
+  text-align: center;
+}
+header h1 { font-size: 30px; }
+main {
+  max-width: 850px;
+  margin: auto;
+  padding: 18px;
+}
+section {
+  background: #171f40;
+  padding: 20px;
+  margin: 18px 0;
+  border-radius: 14px;
+}
+h2 { color: #93c5fd; }
+h3 { color: #c4b5fd; }
+button {
+  background: #2563eb;
+  color: white;
+  border: 0;
+  padding: 12px 18px;
+  border-radius: 8px;
+  font-size: 16px;
+  margin: 5px;
+}
+.answer {
+  display: block;
+  width: 100%;
+  text-align: left;
+  background: #303b69;
+}
+img {
+  width: 100%;
+  border-radius: 12px;
+  margin-top: 10px;
+}
+#result { font-weight: bold; color: #93c5fd; }
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>🚀 CHANDRAYAAN-3</h1>
+<p>India's Historic Journey to the Moon</p>
+<p>Digital Science Exhibition 2026</p>
+</header>
+
+<main>
+
+<section>
+<h2>1. Introduction</h2>
+<p>Chandrayaan-3 was India's third lunar exploration mission, developed by ISRO. Its main goals were to demonstrate a safe and soft landing on the Moon, operate a rover on the lunar surface and conduct scientific experiments.</p>
+<img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=1000" alt="Earth and space">
+</section>
+
+<section>
+<h2>2. Mission History</h2>
+<ul>
+<li><b>14 July 2023:</b> Chandrayaan-3 was launched.</li>
+<li><b>23 August 2023:</b> Vikram lander successfully landed on the Moon.</li>
+<li><b>Pragyan:</b> The rover was deployed to explore the lunar surface.</li>
+</ul>
+<p>India became the fourth country to achieve a soft landing on the Moon.</p>
+</section>
+
+<section>
+<h2>3. Important Parts of the Mission</h2>
+
+<h3>🛰️ Propulsion Module</h3>
+<p>It carried the lander and rover towards lunar orbit and helped position them for the landing phase.</p>
+
+<h3>🌕 Vikram Lander</h3>
+<p>The Vikram lander was designed to make a safe and soft landing on the lunar surface and deploy the rover.</p>
+
+<h3>🤖 Pragyan Rover</h3>
+<p>Pragyan was a six-wheeled rover that explored the nearby lunar surface and carried scientific instruments.</p>
+</section>
+
+<section>
+<h2>4. Scientific Discoveries</h2>
+<ul>
+<li>Studied the temperature properties of the lunar surface.</li>
+<li>Investigated the lunar surface's near-surface plasma environment.</li>
+<li>Measured seismic activity near the landing area.</li>
+<li>Analysed elements present in lunar soil.</li>
+</ul>
+</section>
+
+<section>
+<h2>5. Why is Chandrayaan-3 Important?</h2>
+<ul>
+<li>Strengthened India's space research capabilities.</li>
+<li>Demonstrated advanced landing technology.</li>
+<li>Helped scientists study the Moon.</li>
+<li>Inspired students to explore science and space.</li>
+</ul>
+</section>
+
+<section>
+<h2>6. Listen to the Explanation 🎧</h2>
+<button onclick="playAudio()">▶ Play Audio</button>
+<button onclick="stopAudio()">⏹ Stop Audio</button>
+</section>
+
+<section>
+<h2>7. Interactive Quiz 🧠</h2>
+<p><b>What was the name of the rover in Chandrayaan-3?</b></p>
+<button class="answer" onclick="checkAnswer(false)">A. Vikram</button>
+<button class="answer" onclick="checkAnswer(true)">B. Pragyan</button>
+<button class="answer" onclick="checkAnswer(false)">C. Aryabhata</button>
+<p id="result"></p>
+</section>
+
+<button onclick="location.href='exhibition.html'">← Back to Exhibition</button>
+
+</main>
+
+<script>
+function playAudio() {
+  if (!('speechSynthesis' in window)) {
+    alert("Audio is not supported in this browser.");
+    return;
+  }
+
+  window.speechSynthesis.cancel();
+
+  const speech = new SpeechSynthesisUtterance(
+    "Welcome to Chandrayaan 3, India's third lunar exploration mission. It was launched on 14 July 2023. On 23 August 2023, the Vikram lander successfully landed on the Moon. The Pragyan rover then explored the lunar surface and conducted scientific investigations. This mission was a major achievement for Indian space science. Thank you."
+  );
+
+  speech.lang = "en-IN";
+  speech.rate = 0.9;
+  window.speechSynthesis.speak(speech);
+}
+
+function stopAudio() {
+  window.speechSynthesis.cancel();
+}
+
+function checkAnswer(correct) {
+  document.getElementById("result").textContent =
+    correct ? "Correct! Pragyan was the Chandrayaan-3 rover." : "Try again!";
+}
+</script>
+
+</body>
+</html>
