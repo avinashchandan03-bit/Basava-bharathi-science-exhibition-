@@ -1,0 +1,146 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Air Pollution | Science Exhibition</title>
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #071b2e;
+  color: white;
+  line-height: 1.7;
+}
+header {
+  background: linear-gradient(135deg, #087e8b, #123c69);
+  text-align: center;
+  padding: 30px 15px;
+}
+header h1 { font-size: 32px; margin: 5px; }
+main { max-width: 850px; margin: auto; padding: 18px; }
+section {
+  background: #102c43;
+  padding: 20px;
+  margin: 18px 0;
+  border-radius: 14px;
+}
+h2 { color: #54d6d0; }
+img { width: 100%; border-radius: 12px; margin-top: 10px; }
+button {
+  background: #08a6a6;
+  color: white;
+  border: 0;
+  padding: 12px 18px;
+  border-radius: 8px;
+  margin: 5px;
+  font-size: 15px;
+  cursor: pointer;
+}
+.quiz button { display: block; width: 100%; text-align: left; }
+#result { color: #54d6d0; font-weight: bold; }
+</style>
+</head>
+<body>
+
+<header>
+<h1>🌫️ AIR POLLUTION</h1>
+<p>Clean Air, Healthy Life</p>
+</header>
+
+<main>
+
+<section>
+<h2>1. What is Air Pollution?</h2>
+<p>Air pollution occurs when harmful gases, smoke, dust and tiny particles enter the atmosphere and make the air unsafe for humans, animals and plants.</p>
+<img src="https://images.unsplash.com/photo-1516937941344-00b4e0337589?w=900" alt="Industrial air pollution">
+</section>
+
+<section>
+<h2>2. Major Causes</h2>
+<ul>
+<li>Smoke released by vehicles.</li>
+<li>Emissions from factories and industries.</li>
+<li>Burning of coal, wood and other fuels.</li>
+<li>Burning garbage and crop residues.</li>
+<li>Dust from construction and roads.</li>
+</ul>
+</section>
+
+<section>
+<h2>3. Effects of Air Pollution</h2>
+<ul>
+<li>Can cause breathing problems and other health issues.</li>
+<li>Damages crops and affects plant growth.</li>
+<li>Contributes to global warming and climate change.</li>
+<li>Can harm animals and natural ecosystems.</li>
+<li>Reduces visibility and affects air quality.</li>
+</ul>
+</section>
+
+<section>
+<h2>4. How Can We Prevent It?</h2>
+<ul>
+<li>Use public transport, cycling or walking when possible.</li>
+<li>Plant and protect trees.</li>
+<li>Use clean and renewable energy.</li>
+<li>Avoid burning garbage.</li>
+<li>Maintain vehicles and control industrial emissions.</li>
+<li>Save electricity and reduce unnecessary fuel use.</li>
+</ul>
+</section>
+
+<section>
+<h2>5. Our Responsibility</h2>
+<p>Clean air is essential for every living being. Governments, industries and citizens must work together to reduce pollution. Small actions by each person can help create a healthier environment.</p>
+</section>
+
+<section>
+<h2>🎧 Listen to the Explanation</h2>
+<button onclick="playAudio()">▶ Play Audio</button>
+<button onclick="stopAudio()">■ Stop Audio</button>
+</section>
+
+<section class="quiz">
+<h2>🧠 Test Your Knowledge</h2>
+<p><b>Question:</b> Which of the following helps reduce air pollution?</p>
+<button onclick="checkAnswer(false)">A. Burning garbage</button>
+<button onclick="checkAnswer(true)">B. Using public transport</button>
+<button onclick="checkAnswer(false)">C. Cutting down trees</button>
+<button onclick="checkAnswer(false)">D. Burning more coal</button>
+<p id="result"></p>
+</section>
+
+<button onclick="location.href='exhibition.html'">← Back to Exhibition</button>
+
+</main>
+
+<script>
+function playAudio() {
+  if (!('speechSynthesis' in window)) {
+    alert("Audio is not supported in this browser.");
+    return;
+  }
+  window.speechSynthesis.cancel();
+  const speech = new SpeechSynthesisUtterance(
+    "Welcome to our science exhibition. Our topic is air pollution. Air pollution occurs when harmful gases, smoke and dust enter the atmosphere. Major causes include vehicle smoke, factory emissions and burning waste. Air pollution affects human health, plants, animals and the environment. We can reduce it by planting trees, using public transport, saving energy and avoiding the burning of garbage. Clean air is everyone's responsibility. Thank you."
+  );
+  speech.lang = "en-IN";
+  speech.rate = 0.9;
+  window.speechSynthesis.speak(speech);
+}
+
+function stopAudio() {
+  window.speechSynthesis.cancel();
+}
+
+function checkAnswer(correct) {
+  document.getElementById("result").textContent =
+    correct ? "Correct! Public transport helps reduce vehicle emissions. 🎉" :
+    "Not quite! Try again.";
+}
+</script>
+
+</body>
+</html>
