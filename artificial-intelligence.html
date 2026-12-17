@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Artificial Intelligence | Science Exhibition</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #071b2e;
+  color: white;
+  line-height: 1.7;
+}
+header {
+  background: linear-gradient(135deg,#4338ca,#172554);
+  padding: 35px 18px;
+  text-align: center;
+}
+header h1 { font-size: 30px; }
+main {
+  max-width: 850px;
+  margin: auto;
+  padding: 18px;
+}
+section {
+  background: #102c43;
+  padding: 20px;
+  margin: 18px 0;
+  border-radius: 14px;
+}
+h2 { color: #a5b4fc; }
+button {
+  background: #6366f1;
+  color: white;
+  border: 0;
+  padding: 12px 18px;
+  border-radius: 8px;
+  font-size: 16px;
+  margin: 5px;
+}
+.answer {
+  display: block;
+  width: 100%;
+  text-align: left;
+  background: #263b68;
+}
+img {
+  width: 100%;
+  border-radius: 12px;
+  margin-top: 10px;
+}
+#result { font-weight: bold; color: #a5b4fc; }
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>🤖 ARTIFICIAL INTELLIGENCE</h1>
+<p>Making Machines Think and Learn</p>
+<p>Digital Science Exhibition 2026</p>
+</header>
+
+<main>
+
+<section>
+<h2>1. What is Artificial Intelligence?</h2>
+<p>Artificial Intelligence, commonly called AI, is a technology that enables computers and machines to perform tasks that usually require human intelligence, such as learning, understanding language, recognising images and solving problems.</p>
+<img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?w=1000" alt="Artificial intelligence technology">
+</section>
+
+<section>
+<h2>2. History of AI</h2>
+<ul>
+<li><b>1950:</b> Alan Turing proposed an important test for machine intelligence.</li>
+<li><b>1956:</b> The term Artificial Intelligence was introduced at the Dartmouth conference.</li>
+<li><b>1997:</b> IBM's Deep Blue defeated chess champion Garry Kasparov.</li>
+<li><b>2010s:</b> AI developed rapidly in speech recognition and image recognition.</li>
+<li><b>Today:</b> AI is used in education, healthcare, transport and many other fields.</li>
+</ul>
+</section>
+
+<section>
+<h2>3. Applications of AI</h2>
+
+<h3>🏥 Healthcare</h3>
+<p>AI can help doctors analyse medical images and health information.</p>
+
+<h3>🏫 Education</h3>
+<p>AI learning tools can help students understand difficult concepts.</p>
+
+<h3>🚗 Transport</h3>
+<p>AI helps navigation systems analyse traffic and suggest routes.</p>
+
+<h3>🌾 Agriculture</h3>
+<p>AI can help identify crop problems and analyse weather information.</p>
+
+<h3>🏦 Banking</h3>
+<p>AI can help detect unusual transactions and support customer services.</p>
+</section>
+
+<section>
+<h2>4. Advantages and Challenges</h2>
+<h3>Advantages</h3>
+<ul>
+<li>Can process large amounts of information.</li>
+<li>Helps automate repetitive tasks.</li>
+<li>Supports research and learning.</li>
+</ul>
+<h3>Challenges</h3>
+<ul>
+<li>Can produce incorrect information.</li>
+<li>Privacy and data protection are important.</li>
+<li>Human supervision is necessary.</li>
+</ul>
+</section>
+
+<section>
+<h2>5. Listen to the Explanation 🎧</h2>
+<p>Tap Play to listen to a short explanation.</p>
+<button onclick="playAudio()">▶ Play Audio</button>
+<button onclick="stopAudio()">⏹ Stop Audio</button>
+</section>
+
+<section>
+<h2>6. Interactive Quiz 🧠</h2>
+<p><b>Who introduced the term Artificial Intelligence at the 1956 Dartmouth conference?</b></p>
+<button class="answer" onclick="checkAnswer(false)">A. Albert Einstein</button>
+<button class="answer" onclick="checkAnswer(true)">B. John McCarthy</button>
+<button class="answer" onclick="checkAnswer(false)">C. Isaac Newton</button>
+<p id="result"></p>
+</section>
+
+<button onclick="location.href='exhibition.html'">← Back to Exhibition</button>
+
+</main>
+
+<script>
+function playAudio() {
+  if (!('speechSynthesis' in window)) {
+    alert("Audio is not supported in this browser.");
+    return;
+  }
+
+  window.speechSynthesis.cancel();
+
+  const speech = new SpeechSynthesisUtterance(
+    "Welcome to Artificial Intelligence. Artificial Intelligence is a technology that helps machines perform tasks that normally require human intelligence. AI is used in healthcare, education, agriculture, banking and transport. It can help people solve problems and analyse information. However, it must be used responsibly with human supervision. Thank you."
+  );
+
+  speech.lang = "en-IN";
+  speech.rate = 0.9;
+  window.speechSynthesis.speak(speech);
+}
+
+function stopAudio() {
+  window.speechSynthesis.cancel();
+}
+
+function checkAnswer(correct) {
+  document.getElementById("result").textContent =
+    correct ? "Correct! John McCarthy introduced the term AI in 1956." : "Try again!";
+}
+</script>
+
+</body>
+</html>
+
