@@ -1,0 +1,184 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Solar System | Science Exhibition</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #080d25;
+  color: white;
+  line-height: 1.7;
+}
+header {
+  background: linear-gradient(135deg,#312e81,#111827);
+  padding: 35px 18px;
+  text-align: center;
+}
+header h1 { font-size: 30px; }
+main {
+  max-width: 850px;
+  margin: auto;
+  padding: 18px;
+}
+section {
+  background: #171f40;
+  padding: 20px;
+  margin: 18px 0;
+  border-radius: 14px;
+}
+h2 { color: #c4b5fd; }
+h3 { color: #fcd34d; }
+button {
+  background: #6d5ce7;
+  color: white;
+  border: 0;
+  padding: 12px 18px;
+  border-radius: 8px;
+  font-size: 16px;
+  margin: 5px;
+}
+.answer {
+  display: block;
+  width: 100%;
+  text-align: left;
+  background: #303b69;
+}
+img {
+  width: 100%;
+  border-radius: 12px;
+  margin-top: 10px;
+}
+#result { font-weight: bold; color: #c4b5fd; }
+.planet {
+  border-bottom: 1px solid #475569;
+  padding: 10px 0;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>🪐 OUR SOLAR SYSTEM</h1>
+<p>Discover the Wonders of Space</p>
+<p>Digital Science Exhibition 2026</p>
+</header>
+
+<main>
+
+<section>
+<h2>1. Introduction</h2>
+<p>Our Solar System consists of the Sun, eight planets, their moons, dwarf planets, asteroids and comets. The Sun is at its centre, and the planets revolve around it in their respective orbits.</p>
+<img src="https://images.unsplash.com/photo-1614730321146-b6fa6a46bcb4?w=1000" alt="Planet Earth from space">
+</section>
+
+<section>
+<h2>2. The Eight Planets</h2>
+
+<div class="planet">
+<h3>☿ Mercury</h3>
+<p>The smallest planet and the closest planet to the Sun.</p>
+</div>
+
+<div class="planet">
+<h3>♀ Venus</h3>
+<p>The hottest planet because of its thick atmosphere.</p>
+</div>
+
+<div class="planet">
+<h3>🌍 Earth</h3>
+<p>Our home planet and the only planet currently known to support life.</p>
+</div>
+
+<div class="planet">
+<h3>♂ Mars</h3>
+<p>Known as the Red Planet because of iron-rich dust on its surface.</p>
+</div>
+
+<div class="planet">
+<h3>♃ Jupiter</h3>
+<p>The largest planet in our Solar System. It has a famous Great Red Spot.</p>
+</div>
+
+<div class="planet">
+<h3>♄ Saturn</h3>
+<p>Famous for its beautiful and extensive ring system.</p>
+</div>
+
+<div class="planet">
+<h3>♅ Uranus</h3>
+<p>An ice giant that rotates on its side compared with most planets.</p>
+</div>
+
+<div class="planet">
+<h3>♆ Neptune</h3>
+<p>The farthest planet from the Sun and known for its powerful winds.</p>
+</div>
+
+</section>
+
+<section>
+<h2>3. Important Facts</h2>
+<ul>
+<li>The Sun is a star.</li>
+<li>There are eight recognised planets.</li>
+<li>Gravity keeps planets in orbit around the Sun.</li>
+<li>Jupiter is the largest planet.</li>
+<li>Mercury is the smallest planet.</li>
+</ul>
+</section>
+
+<section>
+<h2>4. Listen to the Explanation 🎧</h2>
+<button onclick="playAudio()">▶ Play Audio</button>
+<button onclick="stopAudio()">⏹ Stop Audio</button>
+</section>
+
+<section>
+<h2>5. Interactive Quiz 🧠</h2>
+<p><b>Which is the largest planet in our Solar System?</b></p>
+<button class="answer" onclick="checkAnswer(false)">A. Earth</button>
+<button class="answer" onclick="checkAnswer(true)">B. Jupiter</button>
+<button class="answer" onclick="checkAnswer(false)">C. Mars</button>
+<p id="result"></p>
+</section>
+
+<button onclick="location.href='exhibition.html'">← Back to Exhibition</button>
+
+</main>
+
+<script>
+function playAudio() {
+  if (!('speechSynthesis' in window)) {
+    alert("Audio is not supported in this browser.");
+    return;
+  }
+
+  window.speechSynthesis.cancel();
+
+  const speech = new SpeechSynthesisUtterance(
+    "Welcome to our Solar System. Our Solar System has the Sun and eight planets. Mercury is the smallest planet. Venus is the hottest planet. Earth is our home. Mars is called the Red Planet. Jupiter is the largest planet. Saturn is famous for its rings. Uranus rotates on its side. Neptune is the farthest planet from the Sun. Thank you."
+  );
+
+  speech.lang = "en-IN";
+  speech.rate = 0.9;
+  window.speechSynthesis.speak(speech);
+}
+
+function stopAudio() {
+  window.speechSynthesis.cancel();
+}
+
+function checkAnswer(correct) {
+  document.getElementById("result").textContent =
+    correct ? "Correct! Jupiter is the largest planet." : "Try again!";
+}
+</script>
+
+</body>
+</html>
