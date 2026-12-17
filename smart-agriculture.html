@@ -1,0 +1,171 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Agriculture | Science Exhibition</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg,#071b36,#123d52);
+  color: white;
+  line-height: 1.7;
+}
+header {
+  text-align: center;
+  padding: 30px 15px;
+  background: #064e3b;
+}
+header h1 {font-size: 30px; margin: 5px;}
+section {
+  background: rgba(255,255,255,0.09);
+  margin: 18px;
+  padding: 20px;
+  border-radius: 15px;
+}
+h2 {color: #86efac;}
+img {
+  width: 100%;
+  border-radius: 12px;
+  margin-top: 10px;
+}
+button {
+  background: #22c55e;
+  color: #052e16;
+  border: none;
+  padding: 12px 18px;
+  border-radius: 8px;
+  font-size: 16px;
+  margin: 5px;
+  font-weight: bold;
+}
+.back {
+  background: #facc15;
+}
+.answer {
+  display: block;
+  width: 100%;
+  margin: 8px 0;
+}
+#result {font-weight: bold; color: #86efac;}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>🌱 SMART AGRICULTURE</h1>
+<p>Technology for a Better Farming Future</p>
+<p>Digital Science Exhibition 2026</p>
+</header>
+
+<section>
+<h2>🌾 Introduction</h2>
+<p>
+Smart agriculture means using modern science and technology
+to make farming more productive, efficient and sustainable.
+It helps farmers save water, improve crop growth and reduce
+unnecessary work.
+</p>
+<img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=1000"
+alt="Green agricultural fields">
+</section>
+
+<section>
+<h2>🚜 Technologies Used in Agriculture</h2>
+
+<h3>1. Smart Irrigation</h3>
+<p>Sensors help farmers understand when crops need water.
+This reduces water wastage.</p>
+
+<h3>2. Drones</h3>
+<p>Drones help farmers observe large fields and monitor crop
+health from the air.</p>
+
+<h3>3. Artificial Intelligence</h3>
+<p>AI can analyse agricultural information and help identify
+crop problems and support farming decisions.</p>
+
+<h3>4. Modern Machinery</h3>
+<p>Tractors, harvesters and other machines help farmers
+complete agricultural work efficiently.</p>
+</section>
+
+<section>
+<h2>💧 Smart Irrigation in Action</h2>
+<img src="https://images.unsplash.com/photo-1560493676-04071c5f467b?w=1000"
+alt="Agricultural irrigation">
+<p>
+Smart irrigation systems use soil moisture information
+to help decide when watering is needed.
+</p>
+</section>
+
+<section>
+<h2>🌍 Benefits of Smart Agriculture</h2>
+<ul>
+<li>Saves water and other resources.</li>
+<li>Helps monitor crop health.</li>
+<li>Reduces unnecessary labour.</li>
+<li>Supports better farming decisions.</li>
+<li>Promotes sustainable agriculture.</li>
+</ul>
+</section>
+
+<section>
+<h2>🎧 Listen to the Explanation</h2>
+<p>Tap the button to hear about smart agriculture.</p>
+<button onclick="playAudio()">▶ Play Audio</button>
+<button onclick="stopAudio()">⏹ Stop Audio</button>
+</section>
+
+<section>
+<h2>🧠 Test Your Knowledge</h2>
+<p>Which technology can help farmers monitor soil moisture?</p>
+
+<button class="answer" onclick="checkAnswer(false)">A. Television</button>
+<button class="answer" onclick="checkAnswer(true)">B. Soil moisture sensor</button>
+<button class="answer" onclick="checkAnswer(false)">C. Loudspeaker</button>
+
+<p id="result"></p>
+</section>
+
+<section style="text-align:center;">
+<button class="back" onclick="location.href='exhibition.html'">
+← Back to Exhibition
+</button>
+</section>
+
+<script>
+function playAudio() {
+  if (!('speechSynthesis' in window)) {
+    alert("Audio is not supported in this browser.");
+    return;
+  }
+
+  window.speechSynthesis.cancel();
+
+  const speech = new SpeechSynthesisUtterance(
+    "Welcome to our science exhibition. Smart agriculture means using modern science and technology to improve farming. Soil moisture sensors help farmers understand when crops need water. Drones help monitor fields. Artificial intelligence helps analyse agricultural information. Modern machines make farming more efficient. Smart agriculture helps save resources and supports sustainable farming. Thank you."
+  );
+
+  speech.lang = "en-IN";
+  speech.rate = 0.9;
+  window.speechSynthesis.speak(speech);
+}
+
+function stopAudio() {
+  window.speechSynthesis.cancel();
+}
+
+function checkAnswer(correct) {
+  document.getElementById("result").innerText =
+    correct ? "Correct! Well done! 🌟" : "Try again! Think about soil moisture.";
+}
+</script>
+
+</body>
+</html>
