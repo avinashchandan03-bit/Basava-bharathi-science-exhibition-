@@ -1,0 +1,245 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hydroelectric Power | Basava Bharati</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #071a32;
+  color: white;
+  line-height: 1.7;
+}
+
+header {
+  padding: 30px 18px;
+  text-align: center;
+  background: linear-gradient(135deg,#075985,#071a32);
+}
+
+header h1 {
+  font-size: 29px;
+  color: #ffcf57;
+}
+
+header p {
+  margin-top: 8px;
+}
+
+.container {
+  max-width: 850px;
+  margin: auto;
+  padding: 20px;
+}
+
+section {
+  background: #12345a;
+  margin: 18px 0;
+  padding: 20px;
+  border-radius: 14px;
+}
+
+h2 {
+  color: #ffcf57;
+  margin-bottom: 12px;
+}
+
+.hero {
+  text-align: center;
+  padding: 25px 15px;
+}
+
+.hero .symbol {
+  font-size: 65px;
+}
+
+ul {
+  padding-left: 22px;
+}
+
+button {
+  background: #ffcf57;
+  color: #071a32;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 25px;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 12px;
+}
+
+.quiz-option {
+  display: block;
+  width: 100%;
+  text-align: left;
+  margin: 10px 0;
+  background: #244e75;
+  color: white;
+}
+
+#result {
+  margin-top: 15px;
+  font-weight: bold;
+}
+
+footer {
+  text-align: center;
+  padding: 25px;
+  color: #c9dced;
+}
+
+a {
+  color: #ffcf57;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>HYDROELECTRIC POWER</h1>
+  <p>Basava Bharati Vidhya Peetha School</p>
+  <p>Digital Science Exhibition 2026</p>
+</header>
+
+<div class="container">
+
+<section class="hero">
+  <div class="symbol">💧⚡</div>
+  <h2>Power from Water</h2>
+  <p>
+    Discover how flowing water can generate
+    electricity and power our homes, schools
+    and industries.
+  </p>
+</section>
+
+<section>
+  <h2>1. Introduction</h2>
+  <p>
+    Hydroelectric power is electricity generated
+    using the energy of flowing or falling water.
+    It is an important renewable source of energy.
+  </p>
+</section>
+
+<section>
+  <h2>2. How Does It Work?</h2>
+  <ul>
+    <li>Water is stored in a dam or reservoir.</li>
+    <li>Water flows through a passage called a penstock.</li>
+    <li>Moving water rotates a turbine.</li>
+    <li>The turbine drives a generator.</li>
+    <li>The generator produces electricity.</li>
+    <li>Electricity is transmitted to different places.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>3. Main Components</h2>
+  <ul>
+    <li><b>Dam:</b> Stores water.</li>
+    <li><b>Penstock:</b> Carries water towards the turbine.</li>
+    <li><b>Turbine:</b> Rotates using flowing water.</li>
+    <li><b>Generator:</b> Converts mechanical energy into electrical energy.</li>
+    <li><b>Power lines:</b> Carry electricity to consumers.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>4. Energy Transformation</h2>
+  <p>
+    Potential energy of stored water →
+    Kinetic energy of flowing water →
+    Mechanical energy of the turbine →
+    Electrical energy from the generator.
+  </p>
+</section>
+
+<section>
+  <h2>5. Advantages</h2>
+  <ul>
+    <li>Renewable source of energy.</li>
+    <li>Produces electricity without burning fossil fuels.</li>
+    <li>Low operating emissions.</li>
+    <li>Can provide reliable electricity.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>6. Challenges</h2>
+  <ul>
+    <li>Construction requires high investment.</li>
+    <li>Dams may affect ecosystems.</li>
+    <li>Reservoirs can displace communities.</li>
+    <li>Electricity generation may decrease during droughts.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>7. Test Your Knowledge</h2>
+  <p>What converts mechanical energy into electrical energy?</p>
+
+  <button class="quiz-option" onclick="answer(false)">
+    A. Dam
+  </button>
+
+  <button class="quiz-option" onclick="answer(true)">
+    B. Generator
+  </button>
+
+  <button class="quiz-option" onclick="answer(false)">
+    C. Reservoir
+  </button>
+
+  <div id="result"></div>
+</section>
+
+<section>
+  <h2>8. Conclusion</h2>
+  <p>
+    Hydroelectric power shows how nature can
+    help us produce electricity. By using water
+    responsibly, we can support a cleaner
+    energy future.
+  </p>
+</section>
+
+<section style="text-align:center">
+  <h2>Thank You!</h2>
+  <p>Learn Today, Innovate Tomorrow.</p>
+  <button onclick="location.href='exhibition.html'">
+    Back to All Projects
+  </button>
+</section>
+
+</div>
+
+<footer>
+  Basava Bharati Vidhya Peetha School<br>
+  Digital Science Exhibition 2026
+</footer>
+
+<script>
+function answer(correct) {
+  const result = document.getElementById("result");
+
+  if (correct) {
+    result.innerText = "Correct! Excellent work! 🎉";
+  } else {
+    result.innerText = "Try again! Think about which machine generates electricity.";
+  }
+}
+</script>
+
+</body>
+</html>
