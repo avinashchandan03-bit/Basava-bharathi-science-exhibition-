@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Human Nutrition | Science Exhibition</title>
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #071b2e;
+  color: white;
+  line-height: 1.7;
+}
+header {
+  background: linear-gradient(135deg, #11998e, #13547a);
+  text-align: center;
+  padding: 30px 15px;
+}
+header h1 { font-size: 32px; margin: 5px; }
+main { max-width: 850px; margin: auto; padding: 18px; }
+section {
+  background: #102c43;
+  padding: 20px;
+  margin: 18px 0;
+  border-radius: 14px;
+}
+h2 { color: #54d6d0; }
+img {
+  width: 100%;
+  border-radius: 12px;
+  margin-top: 10px;
+}
+button {
+  background: #08a6a6;
+  color: white;
+  border: 0;
+  padding: 12px 18px;
+  border-radius: 8px;
+  margin: 5px;
+  font-size: 15px;
+  cursor: pointer;
+}
+.quiz button {
+  display: block;
+  width: 100%;
+  text-align: left;
+}
+#result { color: #54d6d0; font-weight: bold; }
+</style>
+</head>
+<body>
+
+<header>
+<h1>🥗 HUMAN NUTRITION</h1>
+<p>Eat Healthy, Stay Healthy</p>
+</header>
+
+<main>
+
+<section>
+<h2>1. What is Nutrition?</h2>
+<p>Nutrition is the process by which our body takes in food and uses nutrients for energy, growth, repair and maintaining good health.</p>
+<img src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?w=900" alt="Healthy balanced food">
+</section>
+
+<section>
+<h2>2. Major Nutrients</h2>
+<ul>
+<li><b>Carbohydrates:</b> Main source of energy.</li>
+<li><b>Proteins:</b> Help in growth and repair of body tissues.</li>
+<li><b>Fats:</b> Provide stored energy and help protect organs.</li>
+<li><b>Vitamins:</b> Support normal body functions and health.</li>
+<li><b>Minerals:</b> Help build bones, teeth and support body processes.</li>
+<li><b>Water:</b> Helps regulate body temperature and transport substances.</li>
+</ul>
+</section>
+
+<section>
+<h2>3. Types of Food</h2>
+<ul>
+<li><b>Energy-giving foods:</b> Rice, wheat, potatoes and oils.</li>
+<li><b>Body-building foods:</b> Pulses, milk, eggs and nuts.</li>
+<li><b>Protective foods:</b> Fruits and vegetables rich in vitamins and minerals.</li>
+</ul>
+</section>
+
+<section>
+<h2>4. What is a Balanced Diet?</h2>
+<p>A balanced diet contains different foods in suitable amounts to provide all the nutrients our body needs. It includes cereals, pulses, fruits, vegetables, protein-rich foods and enough water.</p>
+<img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=900" alt="Balanced healthy meal">
+</section>
+
+<section>
+<h2>5. Importance of Healthy Eating</h2>
+<ul>
+<li>Provides energy for daily activities.</li>
+<li>Supports growth and development.</li>
+<li>Helps the body repair tissues.</li>
+<li>Supports the immune system.</li>
+<li>Helps maintain overall health.</li>
+</ul>
+</section>
+
+<section>
+<h2>6. Healthy Eating Habits</h2>
+<ul>
+<li>Eat a variety of nutritious foods.</li>
+<li>Include fruits and vegetables in meals.</li>
+<li>Drink sufficient clean water.</li>
+<li>Maintain regular meal times.</li>
+<li>Wash hands before eating.</li>
+<li>Limit foods high in excess salt and added sugar.</li>
+</ul>
+</section>
+
+<section>
+<h2>🎧 Listen to the Explanation</h2>
+<button onclick="playAudio()">▶ Play Audio</button>
+<button onclick="stopAudio()">■ Stop Audio</button>
+</section>
+
+<section class="quiz">
+<h2>🧠 Test Your Knowledge</h2>
+<p><b>Question:</b> Which nutrient is mainly responsible for growth and repair of body tissues?</p>
+<button onclick="checkAnswer(false)">A. Carbohydrates</button>
+<button onclick="checkAnswer(true)">B. Proteins</button>
+<button onclick="checkAnswer(false)">C. Water</button>
+<button onclick="checkAnswer(false)">D. Vitamins</button>
+<p id="result"></p>
+</section>
+
+<button onclick="location.href='exhibition.html'">← Back to Exhibition</button>
+
+</main>
+
+<script>
+function playAudio() {
+  if (!('speechSynthesis' in window)) {
+    alert("Audio is not supported in this browser.");
+    return;
+  }
+  window.speechSynthesis.cancel();
+
+  const speech = new SpeechSynthesisUtterance(
+    "Welcome to our science exhibition. Our topic is Human Nutrition. Nutrition is the process by which our body uses food for energy, growth and repair. The major nutrients are carbohydrates, proteins, fats, vitamins, minerals and water. Carbohydrates provide energy. Proteins help in growth and repair. Vitamins and minerals support good health. A balanced diet contains different nutritious foods in suitable amounts. Healthy eating habits help us stay active and healthy. Thank you."
+  );
+
+  speech.lang = "en-IN";
+  speech.rate = 0.9;
+  window.speechSynthesis.speak(speech);
+}
+
+function stopAudio() {
+  window.speechSynthesis.cancel();
+}
+
+function checkAnswer(correct) {
+  document.getElementById("result").textContent =
+    correct ? "Correct! Proteins help in growth and tissue repair. 🎉" :
+    "Not quite! Try again.";
+}
+</script>
+
+</body>
+</html>
+
