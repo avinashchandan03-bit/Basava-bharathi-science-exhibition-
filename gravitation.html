@@ -1,0 +1,161 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gravitation | Science Exhibition</title>
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #071b2e;
+  color: white;
+  line-height: 1.7;
+}
+header {
+  background: linear-gradient(135deg, #654ea3, #234e70);
+  text-align: center;
+  padding: 30px 15px;
+}
+header h1 { font-size: 32px; margin: 5px; }
+main { max-width: 850px; margin: auto; padding: 18px; }
+section {
+  background: #102c43;
+  padding: 20px;
+  margin: 18px 0;
+  border-radius: 14px;
+}
+h2 { color: #54d6d0; }
+img {
+  width: 100%;
+  border-radius: 12px;
+  margin-top: 10px;
+}
+button {
+  background: #08a6a6;
+  color: white;
+  border: 0;
+  padding: 12px 18px;
+  border-radius: 8px;
+  margin: 5px;
+  font-size: 15px;
+  cursor: pointer;
+}
+.quiz button {
+  display: block;
+  width: 100%;
+  text-align: left;
+}
+#result { color: #54d6d0; font-weight: bold; }
+</style>
+</head>
+<body>
+
+<header>
+<h1>🌍 GRAVITATION</h1>
+<p>The Force That Holds Our Universe Together</p>
+</header>
+
+<main>
+
+<section>
+<h2>1. What is Gravitation?</h2>
+<p>Gravitation is the force of attraction between any two objects that have mass. It keeps planets moving around the Sun and the Moon moving around Earth.</p>
+<img src="https://images.unsplash.com/photo-1462331940025-496dfbfc7564?w=900" alt="Space and stars">
+</section>
+
+<section>
+<h2>2. Newton's Universal Law of Gravitation</h2>
+<p>Sir Isaac Newton explained that every object in the universe attracts every other object with a gravitational force.</p>
+<p>The force depends on the masses of the two objects and the distance between their centres.</p>
+<p><b>Formula:</b></p>
+<p style="text-align:center;font-size:22px;color:#54d6d0;">
+F = G × (m₁ × m₂) / r²
+</p>
+<ul>
+<li>F = Gravitational force</li>
+<li>G = Universal gravitational constant</li>
+<li>m₁ and m₂ = Masses of the two objects</li>
+<li>r = Distance between their centres</li>
+</ul>
+</section>
+
+<section>
+<h2>3. Gravity on Earth</h2>
+<p>Gravity is the force with which Earth attracts objects towards its centre. It gives objects weight and causes them to fall towards the ground when dropped.</p>
+<p>The approximate acceleration due to gravity near Earth's surface is 9.8 m/s².</p>
+</section>
+
+<section>
+<h2>4. Examples of Gravitation</h2>
+<ul>
+<li>An apple falling from a tree.</li>
+<li>Rain falling towards the ground.</li>
+<li>The Moon revolving around Earth.</li>
+<li>Planets revolving around the Sun.</li>
+<li>Ocean tides influenced mainly by the Moon's gravity and also the Sun's gravity.</li>
+</ul>
+</section>
+
+<section>
+<h2>5. Importance of Gravitation</h2>
+<ul>
+<li>Keeps us and other objects on Earth's surface.</li>
+<li>Maintains the orbits of planets and satellites.</li>
+<li>Helps hold Earth's atmosphere around the planet.</li>
+<li>Influences ocean tides.</li>
+<li>Plays an important role in the formation and movement of celestial bodies.</li>
+</ul>
+</section>
+
+<section>
+<h2>🎧 Listen to the Explanation</h2>
+<button onclick="playAudio()">▶ Play Audio</button>
+<button onclick="stopAudio()">■ Stop Audio</button>
+</section>
+
+<section class="quiz">
+<h2>🧠 Test Your Knowledge</h2>
+<p><b>Question:</b> Who proposed the Universal Law of Gravitation?</p>
+<button onclick="checkAnswer(true)">A. Isaac Newton</button>
+<button onclick="checkAnswer(false)">B. Albert Einstein</button>
+<button onclick="checkAnswer(false)">C. Galileo Galilei</button>
+<button onclick="checkAnswer(false)">D. Thomas Edison</button>
+<p id="result"></p>
+</section>
+
+<button onclick="location.href='exhibition.html'">← Back to Exhibition</button>
+
+</main>
+
+<script>
+function playAudio() {
+  if (!('speechSynthesis' in window)) {
+    alert("Audio is not supported in this browser.");
+    return;
+  }
+  window.speechSynthesis.cancel();
+
+  const speech = new SpeechSynthesisUtterance(
+    "Welcome to our science exhibition. Our topic is Gravitation. Gravitation is the force of attraction between objects that have mass. Sir Isaac Newton proposed the Universal Law of Gravitation. Earth's gravity pulls objects towards its centre. The approximate acceleration due to gravity near Earth's surface is 9.8 metres per second squared. Gravity keeps planets in orbit around the Sun and the Moon around Earth. It is one of the fundamental forces that shape our universe. Thank you."
+  );
+
+  speech.lang = "en-IN";
+  speech.rate = 0.9;
+  window.speechSynthesis.speak(speech);
+}
+
+function stopAudio() {
+  window.speechSynthesis.cancel();
+}
+
+function checkAnswer(correct) {
+  document.getElementById("result").textContent =
+    correct ? "Correct! Isaac Newton proposed the Universal Law of Gravitation. 🎉" :
+    "Not quite! Try again.";
+}
+</script>
+
+</body>
+</html>
